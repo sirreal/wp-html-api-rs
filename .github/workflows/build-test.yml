@@ -16,10 +16,10 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Rust
-        uses: moonrepo/setup-rust@v1.2.2
+        uses: moonrepo/setup-rust@v1
         with:
           cache-base: main
 
