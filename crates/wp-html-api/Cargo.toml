@@ -13,7 +13,7 @@ memchr = "2.7.6"
 rustc-hash = "2.1.1"
 
 [dev-dependencies]
-divan = { version = "3.0.3", package = "codspeed-divan-compat" }
+divan = { version = "6.2.0", package = "codspeed-divan-compat" }
 quickcheck = "1"
 quickcheck_macros = "1"
 

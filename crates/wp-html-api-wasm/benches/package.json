@@ -6,7 +6,7 @@
 	"type": "module",
 	"scripts": {},
 	"dependencies": {
-		"@codspeed/tinybench-plugin": "^4.0.0",
-		"tinybench": "^2.9.0"
+		"@codspeed/tinybench-plugin": "^6.1.1",
+		"tinybench": "^6.2.6"
 	}
 }

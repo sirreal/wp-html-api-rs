@@ -3,6 +3,11 @@ name: Compile PHP extension
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - ".github/workflows/release.yml"
+      - "crates/wp-html-api-php-ext/**"
 
 env:
   CARGO_TERM_COLOR: always
@@ -10,20 +15,20 @@ env:
 jobs:
   test:
     name: Compile
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.6'
           coverage: none
 
       - name: Setup Rust
-        uses: moonrepo/setup-rust@v1.2.2
+        uses: moonrepo/setup-rust@v1
         with:
           cache-base: main
 
@@ -33,7 +38,7 @@ jobs:
       - name: List files
         run: ls -lah target/release
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wp-html-api-php-ext
           path: target/release/libwp_html_api_php_ext.so

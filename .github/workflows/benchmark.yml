@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Rust
-        uses: moonrepo/setup-rust@v1.2.2
+        uses: moonrepo/setup-rust@v1
         with:
           bins: cargo-codspeed
           cache-base: main
@@ -26,11 +26,12 @@ jobs:
           channel: stable
 
       - name: Build the benchmark target(s)
-        run: cargo codspeed build -p wp-html-api
+        run: cargo codspeed build -m simulation -p wp-html-api
 
       - name: Run the benchmarks
-        uses: CodSpeedHQ/action@v3
+        uses: CodSpeedHQ/action@v5
         with:
+          mode: simulation
           run: cargo codspeed run -p wp-html-api
           token: ${{ secrets.CODSPEED_TOKEN }}
 
@@ -39,26 +40,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Install wasm-pack
-        run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
-
-      - name: Setup rust toolchain
-        uses: moonrepo/setup-rust@v0
+      - name: Setup Rust
+        uses: moonrepo/setup-rust@v1
         with:
+          bins: wasm-pack
+          cache-base: main
+          cache-target: release
           channel: stable
+          targets: wasm32-unknown-unknown
 
       - name: Build the benchmark target(s)
         run: wasm-pack build --release --no-pack --target=nodejs --out-dir="../../pkg-node"  crates/wp-html-api-wasm --quiet
 
-      - uses: "actions/setup-node@v3"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
       - name: Install dependencies
         run: npm ci
         working-directory: ./crates/wp-html-api-wasm/benches
+
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@v3
+        uses: CodSpeedHQ/action@v5
         with:
+          mode: simulation
           run: node ./index.bench.js
           token: ${{ secrets.CODSPEED_TOKEN }}
           working-directory: ./crates/wp-html-api-wasm/benches
